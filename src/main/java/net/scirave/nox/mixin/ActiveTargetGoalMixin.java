@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -16,6 +16,7 @@ import net.minecraft.entity.ai.TargetPredicate;
 import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.ai.goal.TrackTargetGoal;
 import net.minecraft.entity.mob.Angerable;
+import net.minecraft.entity.mob.GuardianEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.Monster;
 import net.minecraft.entity.passive.GolemEntity;
@@ -48,16 +49,20 @@ public abstract class ActiveTargetGoalMixin extends TrackTargetGoal {
     protected abstract void findClosestTarget();
 
     @Inject(method = "<init>(Lnet/minecraft/entity/mob/MobEntity;Ljava/lang/Class;IZZLjava/util/function/Predicate;)V", at = @At("TAIL"))
-    public void nox$seeThroughWalls(MobEntity mob, Class targetClass, int reciprocalChance, boolean checkVisibility, boolean checkCanNavigate, Predicate targetPredicate, CallbackInfo ci) {
+    public void nox$seeThroughWalls(MobEntity mob, Class<? extends LivingEntity> targetClass, int reciprocalChance, boolean checkVisibility, boolean checkCanNavigate, Predicate<? super LivingEntity> targetPredicate, CallbackInfo ci) {
         if (NoxConfig.mobXray && (mob instanceof Monster || mob instanceof Angerable || mob instanceof GolemEntity)) {
             this.targetPredicate.ignoreVisibility();
         }
     }
+    
 
     @Inject(method = "canStart", at = @At("HEAD"), cancellable = true)
     public void nox$noRandomTarget(CallbackInfoReturnable<Boolean> cir) {
         this.findClosestTarget();
         cir.setReturnValue(this.targetEntity != null);
+            if (this.mob instanceof GuardianEntity && NoxConfig.guardianConstantBeam) {
+            return;
+        }
+            cir.setReturnValue(this.targetEntity != null);
     }
-
 }

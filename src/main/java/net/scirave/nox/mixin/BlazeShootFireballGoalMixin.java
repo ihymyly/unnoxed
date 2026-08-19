@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -12,22 +12,20 @@
 package net.scirave.nox.mixin;
 
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.damage.DamageType;
-import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.mob.BlazeEntity;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.entry.RegistryEntry;
 import net.scirave.nox.config.NoxConfig;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(BlazeEntity.ShootFireballGoal.class)
-public abstract class BlazeShootFireballGoalMixin {
+public abstract class BlazeShootFireballGoalMixin{
 
     @Shadow
     private int fireballCooldown;
@@ -37,12 +35,16 @@ public abstract class BlazeShootFireballGoalMixin {
     private BlazeEntity blaze;
     @Shadow
     private int fireballsFired;
+    @Unique
     private int windup = -1;
+    @Unique
     private boolean movingLeft = false;
+    @Unique
     private boolean heldShield = false;
 
-    @Shadow
-    protected abstract double getFollowRange();
+    private double getFollowRange() {
+        return this.blaze.getAttributeValue(EntityAttributes.GENERIC_FOLLOW_RANGE);
+    }
 
     boolean extraTick = false;
     @Inject(method = "tick", at = @At("HEAD"))
@@ -59,25 +61,29 @@ public abstract class BlazeShootFireballGoalMixin {
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/BlazeEntity;getX()D", ordinal = 0), cancellable = true)
     public void nox$blazeDontShootShields(CallbackInfo ci) {
-        if (this.fireballsFired == 1) {
-            LivingEntity target = this.blaze.getTarget();
-            if (target == null) return;
+        if (this.fireballsFired != 1) return;
 
-            DamageSource fakeSource = this.blaze.getWorld().getDamageSources().mobProjectile(this.blaze, this.blaze);
+        LivingEntity target = this.blaze.getTarget();
+        if (target == null) return;
 
-            if (windup > -1) {
-                if (windup > 0) {
-                    ci.cancel();
-                }
-                windup--;
-            } else if (target.isBlocking() && target.blockedByShield(fakeSource)) {
-                heldShield = true;
-                ci.cancel();
-            } else if (heldShield) {
-                heldShield = false;
-                windup = 6;
-                ci.cancel();
-            }
+        DamageSource fakeSource = this.blaze.getWorld().getDamageSources().mobProjectile(this.blaze, this.blaze);
+
+        if (windup > 0) {
+            windup--;
+            ci.cancel();
+            return;
+        }
+
+        if (target.isBlocking() && target.blockedByShield(fakeSource)) {
+            heldShield = true;
+            ci.cancel();
+            return;
+        }
+
+        if (heldShield) {
+            heldShield = false;
+            windup = 6;
+            ci.cancel();
         }
     }
 
@@ -101,5 +107,4 @@ public abstract class BlazeShootFireballGoalMixin {
             this.blaze.getMoveControl().strafeTo(backward ? -0.5F : 0.5F, this.movingLeft ? 0.5F : -0.5F);
         }
     }
-
 }

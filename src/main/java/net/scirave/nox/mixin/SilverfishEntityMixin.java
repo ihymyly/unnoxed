@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -18,6 +18,7 @@ import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.SilverfishEntity;
@@ -57,17 +58,16 @@ public abstract class SilverfishEntityMixin extends HostileEntityMixin implement
     @Override
     public void nox$shouldTakeDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         super.nox$shouldTakeDamage(source, amount, cir);
-        if (source.getName().equals("fall"))
-            cir.setReturnValue(NoxConfig.silverfishImmuneToFallDamage);
-        else if (source.getName().equals("drown"))
-            cir.setReturnValue(NoxConfig.silverfishCanDrown);
-        else if (source.getName().equals("inWall"))
-            cir.setReturnValue(NoxConfig.silverfishCanSuffocate);
+        if (source.isOf(DamageTypes.FALL) && NoxConfig.silverfishImmuneToFallDamage)
+            cir.setReturnValue(false);
+        if (source.isOf(DamageTypes.DROWN) && NoxConfig.silverfishCanDrown)
+            cir.setReturnValue(true);
+        if (source.isOf(DamageTypes.IN_WALL) && NoxConfig.silverfishCanSuffocate)
+            cir.setReturnValue(true);
     }
 
     @Override
     public boolean nox$isAllowedToPounce() {
         return NoxConfig.silverfishPounceAtTarget;
     }
-
 }

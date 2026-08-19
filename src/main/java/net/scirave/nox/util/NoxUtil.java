@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -31,6 +31,8 @@ import net.minecraft.item.ArmorItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.Registries;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.registry.tag.TagKey;
@@ -39,7 +41,6 @@ import net.minecraft.util.Pair;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
-import net.minecraft.registry.Registry;
 import net.minecraft.world.LocalDifficulty;
 import net.scirave.nox.Nox;
 import net.scirave.nox.config.NoxConfig;
@@ -53,9 +54,11 @@ public class NoxUtil {
     public static final TagKey<Block> NOX_ALWAYS_MINE = TagKey.of(RegistryKeys.BLOCK, new Identifier("c", "nox_always_mine"));
     public static final TagKey<Block> NOX_CANT_MINE = TagKey.of(RegistryKeys.BLOCK, new Identifier("c", "nox_cant_mine"));
     public static final TagKey<Item> FIREPROOF = TagKey.of(RegistryKeys.ITEM, new Identifier("c:fireproof"));
-    private final static ItemStack WOOD_PICKAXE = Items.WOODEN_PICKAXE.getDefaultStack();
-    private final static ItemStack WOOD_AXE = Items.WOODEN_AXE.getDefaultStack();
-    private final static ItemStack WOOD_SHOVEL = Items.WOODEN_SHOVEL.getDefaultStack();
+    public static final TagKey<Item> ARMOR = TagKey.of(RegistryKeys.ITEM, new Identifier("c:mob_armor"));
+    public static final TagKey<Item> TOOLS = TagKey.of(RegistryKeys.ITEM, new Identifier("c:mob_tools"));
+    private static final ItemStack WOOD_PICKAXE = Items.WOODEN_PICKAXE.getDefaultStack();
+    private static final ItemStack WOOD_AXE = Items.WOODEN_AXE.getDefaultStack();
+    private static final ItemStack WOOD_SHOVEL = Items.WOODEN_SHOVEL.getDefaultStack();
 
     public static boolean isAtWoodLevel(BlockState state) {
         return !state.isToolRequired() || WOOD_PICKAXE.isSuitableFor(state) || WOOD_AXE.isSuitableFor(state) || WOOD_SHOVEL.isSuitableFor(state);
@@ -93,15 +96,19 @@ public class NoxUtil {
     }
 
     public static Item randomWeapon(Random random) {
-        int choice = MathHelper.nextInt(random, 0, Nox.TOOLS.size() - 1);
-
-        return Nox.TOOLS.get(choice);
+        return Registries.ITEM.getOrCreateEntryList(TOOLS).getRandom(random).map(RegistryEntry::value).orElse(Items.AIR);
     }
 
     public static Item randomArmor(Random random) {
-        int choice = MathHelper.nextInt(random, 0, Nox.ARMOR.size() - 1);
+        return Registries.ITEM.getOrCreateEntryList(ARMOR).getRandom(random).map(RegistryEntry::value).orElse(Items.AIR);
+    }
+    
+    public static Item randomToolForMob(MobEntity mob, Random random) {
+        return randomWeapon(random);
+    }
 
-        return Nox.ARMOR.get(choice);
+    public static Item randomArmorForMob(MobEntity mob, Random random) {
+        return randomArmor(random);
     }
 
     public static double getLeewayAmount(double damage, double total, int armor, double toughness, double modifier) {
@@ -110,7 +117,6 @@ public class NoxUtil {
         if (diff != 0) {
             ratio = diff / damage;
         }
-
         return ratio;
     }
 
@@ -166,7 +172,7 @@ public class NoxUtil {
         double damage = 0;
         PlayerInventory inventory = player.getInventory();
 
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 9; i++) {
             ItemStack stack = inventory.getStack(i);
             if (!stack.isEmpty()) {
                 double potential = getItemDPS(stack.getItem(), EquipmentSlot.MAINHAND, 1, defaultAttackSpeed);
@@ -183,7 +189,6 @@ public class NoxUtil {
                 damage = potential;
             }
         }
-
         return damage;
     }
 
@@ -214,10 +219,10 @@ public class NoxUtil {
             Item item = null;
             int iterated = 0;
 
-            while (freeFirstPass || !resistanceWithinLeeway(damage, total, armor, toughness, lowerLeeway, higherLeeway, mod) && iterated < 20) {
+            while ((freeFirstPass || !resistanceWithinLeeway(damage, total, armor, toughness, lowerLeeway, higherLeeway, mod)) && iterated < 20) {
                 freeFirstPass = false;
                 for (int i = 0; i < 5; i++) {
-                    item = randomWeapon(random);
+                    item = randomToolForMob(mob, random);
 
                     total = getItemDamage(item, EquipmentSlot.MAINHAND, damage);
 
@@ -265,11 +270,11 @@ public class NoxUtil {
             HashSet<ArmorItem> armorItems = new HashSet<>();
             int iterated = 0;
 
-            while (freeFirstPass || !resistanceWithinLeeway(damage, total, armor, toughness, lowerLeeway, higherLeeway, modifier) && iterated < 20) {
+            while ((freeFirstPass || !resistanceWithinLeeway(damage, total, armor, toughness, lowerLeeway, higherLeeway, modifier)) && iterated < 20) {
                 freeFirstPass = false;
                 for (int i = 0; i < 5; i++) {
                     double lastLeeway = getLeewayAmount(damage, total, armor, toughness, modifier);
-                    Item item = randomArmor(random);
+                    Item item = randomArmorForMob(mob, random);
 
                     if (item instanceof ArmorItem armorItem) {
                         EquipmentSlot slot = armorItem.getSlotType();
@@ -324,5 +329,4 @@ public class NoxUtil {
             }
         }
     }
-
 }

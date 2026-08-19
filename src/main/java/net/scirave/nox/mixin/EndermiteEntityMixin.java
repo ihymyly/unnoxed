@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -17,6 +17,7 @@ import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.mob.EndermiteEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -67,12 +68,9 @@ public abstract class EndermiteEntityMixin extends HostileEntityMixin {
 
     @Override
     public void nox$shouldTakeDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        super.nox$shouldTakeDamage(source, amount, cir);
-        if (source.getName().equals("fall"))
-            cir.setReturnValue(!NoxConfig.endermitesImmuneToFallDamage);
-        else if (source.getName().equals("inWall"))
-            cir.setReturnValue(NoxConfig.endermitesCanSuffocate);
+        if ((source.isOf(DamageTypes.FALL)) && NoxConfig.endermitesImmuneToFallDamage)
+            cir.setReturnValue(false);
+        if ((source.isOf(DamageTypes.IN_WALL)) && NoxConfig.endermitesCanSuffocate)
+            cir.setReturnValue(true);
     }
-
-
 }

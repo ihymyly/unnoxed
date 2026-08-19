@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -66,5 +66,4 @@ public class TheNetherBiomeCreatorMixin {
             instance.spawn(SpawnGroup.MONSTER, new SpawnSettings.SpawnEntry(EntityType.WITHER_SKELETON, 5, 1, 4));
         return instance.spawn(spawnGroup, new SpawnSettings.SpawnEntry(EntityType.GHAST, MathHelper.ceil(spawnEntry.getWeight().getValue() * (NoxConfig.increaseGhastSpawns ? 1.5 : 1)), spawnEntry.minGroupSize, spawnEntry.maxGroupSize));
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -33,5 +33,4 @@ public abstract class PhantomEntityMixin extends MobEntityMixin {
         if (NoxConfig.phantomAttacksApplyWeakness)
             target.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, NoxConfig.phantomWeaknessBiteDuration), (PhantomEntity) (Object) this);
     }
-
 }

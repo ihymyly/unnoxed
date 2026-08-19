@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -28,5 +28,4 @@ public class MoveControlMixin {
     public void nox$fasterStrafing(float forward, float sideways, CallbackInfo ci) {
         this.speed *= 1.5;
     }
-
 }

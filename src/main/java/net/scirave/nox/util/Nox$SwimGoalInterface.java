@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -11,7 +11,13 @@
 
 package net.scirave.nox.util;
 
+import net.minecraft.entity.EntityType;
+import net.minecraft.world.World;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
 public interface Nox$SwimGoalInterface {
+
+    void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci);
 
     boolean nox$canSwim();
 

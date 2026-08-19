@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -16,11 +16,11 @@ import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.SlimeEntity;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
@@ -124,10 +124,10 @@ public abstract class SlimeEntityMixin extends MobEntityMixin {
     @Override
     public void nox$shouldTakeDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         super.nox$shouldTakeDamage(source, amount, cir);
-        if (source.getName().equals("fall"))
-            cir.setReturnValue(!NoxConfig.slimesImmuneToFallDamage);
-        else if (source.getTypeRegistryEntry().isIn(DamageTypeTags.IS_PROJECTILE) && !source.getTypeRegistryEntry().isIn(DamageTypeTags.BYPASSES_ARMOR))
-            cir.setReturnValue(!NoxConfig.slimesResistProjectiles);
+        if (source.isOf(DamageTypes.FALL) && NoxConfig.slimesImmuneToFallDamage)
+            cir.setReturnValue(false);
+        if (source.isOf(DamageTypes.ARROW) && NoxConfig.slimesResistProjectiles)
+            cir.setReturnValue(false);
     }
 
     @Override
@@ -156,5 +156,4 @@ public abstract class SlimeEntityMixin extends MobEntityMixin {
             cir.setReturnValue(false);
         }
     }
-
 }

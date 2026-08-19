@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -32,8 +32,9 @@ public class NoxCobwebBlockEntity extends BlockEntity {
         super(Nox.NOX_COBWEB_BLOCK_ENTITY, pos, state);
     }
 
-    public static void tick(World world, BlockPos pos, BlockState state, NoxCobwebBlockEntity be) {
-        if (be.age > MAX_AGE) {
+    public static void tick(World world, BlockPos pos, NoxCobwebBlockEntity be) {
+        if (world.isClient) return;
+        if (be.age >= MAX_AGE) {
             if (be.ticksUntilRemovalCheck == 0) {
                 be.ticksUntilRemovalCheck = 12;
                 if (world.getRandom().nextInt(20) == 0 && world.getOtherEntities(null, new Box(pos).expand(0.3), e -> e instanceof LivingEntity).isEmpty())
@@ -53,5 +54,4 @@ public class NoxCobwebBlockEntity extends BlockEntity {
         super.writeNbt(tag);
         tag.putShort(AGE_NBT_KEY, this.age);
     }
-
 }

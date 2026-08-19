@@ -1,11 +1,16 @@
 {
   "replace": false,
   "values": [
+    "#banners",
+    "#beds",
+    "#buttons",
     "#climbable",
+    "#crops",
+    "#flowers",
     "minecraft:tinted_glass",
     "#pressure_plates",
     "#rails",
-    "#replaceable_plants",
+    "#replaceable",
     "#saplings",
     "#signs"
   ]

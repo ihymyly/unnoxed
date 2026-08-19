@@ -1,10 +1,10 @@
 # Nox
 
+"Hello, this is a small project I'm trying to work on. The entirety of this repository was cloned from https://github.com/qxeii/nox-renoxed. Please check it out!"
+
 Minecraft mob and difficulty overhaul for Fabric.
 
 Designed with a difficulty of Hard in mind.
-
-In beta.
 
 ## Sleep Changes
 

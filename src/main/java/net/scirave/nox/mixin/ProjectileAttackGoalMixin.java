@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -59,7 +59,7 @@ public abstract class ProjectileAttackGoalMixin {
         }
     }
 
-    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/ai/RangedAttackMob;attack(Lnet/minecraft/entity/LivingEntity;F)V"), cancellable = true)
+    @Inject(method = "tick", at = @At(value = "HEAD"), cancellable = true)
     public void nox$projectileMaybeDontShootShields(CallbackInfo ci) {
         if (this.nox$projectileShouldntShootShields()) {
             this.updateCountdownTicks++;
@@ -70,5 +70,4 @@ public abstract class ProjectileAttackGoalMixin {
     public boolean nox$projectileShouldntShootShields() {
         return false;
     }
-
 }

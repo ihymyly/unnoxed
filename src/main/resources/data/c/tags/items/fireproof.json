@@ -1,11 +1,11 @@
 {
   "replace": false,
   "values": [
-    "minecraft:magma_cream",
-    "minecraft:wither_skeleton_skull",
-    "minecraft:nether_star",
-    "minecraft:ghast_tear",
+    "minecraft:blaze_powder",
     "minecraft:blaze_rod",
-    "minecraft:blaze_powder"
+    "minecraft:ghast_tear",
+    "minecraft:magma_cream",
+    "minecraft:nether_star",
+    "minecraft:wither_skeleton_skull"
   ]
 }

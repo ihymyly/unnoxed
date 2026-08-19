@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -63,17 +63,14 @@ public abstract class MobEntityMixin extends LivingEntityMixin {
     }
 
     public void nox$onSuccessfulAttack(LivingEntity target) {
-        //Overridden
     }
 
     @Inject(method = "initGoals", at = @At("HEAD"))
     public void nox$initGoals(CallbackInfo ci) {
-        //Overridden
     }
 
     @Inject(method = "<init>", at = @At("TAIL"))
     public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
-        //Overridden
     }
 
 
@@ -121,5 +118,4 @@ public abstract class MobEntityMixin extends LivingEntityMixin {
             }
         }
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -16,7 +16,6 @@ import net.minecraft.entity.ai.goal.FleeEntityGoal;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.WitchEntity;
@@ -25,8 +24,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.Potions;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.util.math.MathHelper;
 import net.scirave.nox.config.NoxConfig;
 import org.spongepowered.asm.mixin.Mixin;
@@ -45,7 +42,7 @@ public abstract class WitchEntityMixin extends HostileEntityMixin {
     @Inject(method = "initGoals", at = @At("TAIL"))
     public void nox$witchDrinkingFlee(CallbackInfo ci) {
         if (NoxConfig.witchesFleeToDrink) {
-            this.goalSelector.add(1, new FleeEntityGoal((WitchEntity) (Object) this, LivingEntity.class, 4.0F, 1.1D, 1.35D, (living) -> {
+            this.goalSelector.add(1, new FleeEntityGoal<LivingEntity>((WitchEntity) (Object) this, LivingEntity.class, 4.0F, 1.1D, 1.35D, (living) -> {
                 if (!this.isDrinking()) return false;
 
                 if (living instanceof PlayerEntity) {
@@ -102,10 +99,12 @@ public abstract class WitchEntityMixin extends HostileEntityMixin {
     @Override
     public void nox$shouldTakeDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         super.nox$shouldTakeDamage(source, amount, cir);
-        if (source.equals(this.getWorld().getDamageSources().magic()))
-            cir.setReturnValue(NoxConfig.witchesTakeMagicDamage);
-        if (source.getTypeRegistryEntry().isIn(DamageTypeTags.IS_PROJECTILE) && !source.getTypeRegistryEntry().isIn(DamageTypeTags.BYPASSES_ARMOR))
-            cir.setReturnValue(!NoxConfig.witchesResistProjectiles);
+        if (source.isOf(DamageTypes.MAGIC) && !NoxConfig.witchesTakeMagicDamage)
+            cir.setReturnValue(true);
+        if (source.isOf(DamageTypes.INDIRECT_MAGIC) && !NoxConfig.witchesTakeMagicDamage)
+            cir.setReturnValue(true);
+        if (source.isOf(DamageTypes.ARROW) && NoxConfig.witchesResistProjectiles)
+            cir.setReturnValue(false);
     }
 
     @Redirect(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/WitchEntity;isDrinking()Z"))
@@ -119,5 +118,4 @@ public abstract class WitchEntityMixin extends HostileEntityMixin {
         args.set(3, (float) ((float) args.get(3) + 0.25));
         args.set(4, (float) args.get(4) / 4);
     }
-
 }

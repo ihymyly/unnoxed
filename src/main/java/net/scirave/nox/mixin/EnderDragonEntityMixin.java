@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -11,18 +11,14 @@
 
 package net.scirave.nox.mixin;
 
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.TargetPredicate;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.boss.dragon.EnderDragonEntity;
 import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.world.World;
 import net.scirave.nox.config.NoxConfig;
 import net.scirave.nox.util.NoxUtil;
@@ -38,8 +34,9 @@ public abstract class EnderDragonEntityMixin extends MobEntityMixin{
 
     @Override
     public void nox$shouldTakeDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (source.getTypeRegistryEntry().isIn(DamageTypeTags.IS_EXPLOSION)) {
-            cir.setReturnValue(!NoxConfig.enderDragonIsImmuneToExplosionDamage);
+        if (source.isOf(DamageTypes.EXPLOSION) && NoxConfig.enderDragonIsImmuneToExplosionDamage) {
+            cir.setReturnValue(false);
+            return;
         }
     }
 
@@ -54,7 +51,6 @@ public abstract class EnderDragonEntityMixin extends MobEntityMixin{
         } else {
             nox$fireballCooldown--;
         }
-
     }
 
     @Override
@@ -67,5 +63,4 @@ public abstract class EnderDragonEntityMixin extends MobEntityMixin{
         this.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH).addTemporaryModifier(new EntityAttributeModifier("Nox: Enderdragon bonus", NoxConfig.enderDragonBaseHealthMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
         this.setHealth(this.getMaxHealth());
     }
-
 }

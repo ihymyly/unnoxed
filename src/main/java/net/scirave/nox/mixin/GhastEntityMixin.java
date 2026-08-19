@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -17,6 +17,8 @@ import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.GhastEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.FireballEntity;
 import net.minecraft.world.World;
 import net.scirave.nox.config.NoxConfig;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,8 +32,9 @@ public abstract class GhastEntityMixin extends MobEntityMixin {
 
     @Inject(method = "isFireballFromPlayer", at = @At("HEAD"), cancellable = true)
     private static void nox$ghastNoInstantDeath(DamageSource damageSource, CallbackInfoReturnable<Boolean> cir) {
-        if (NoxConfig.ghastFireballsInstantlyKillGhasts)
+        if (damageSource.getSource() instanceof FireballEntity fireball && !(fireball.getOwner() instanceof PlayerEntity)) {
             cir.setReturnValue(false);
+        }
     }
 
     @Inject(method = "getFireballStrength", at = @At("RETURN"), cancellable = true)
@@ -51,6 +54,4 @@ public abstract class GhastEntityMixin extends MobEntityMixin {
             }
         }
     }
-
-
 }

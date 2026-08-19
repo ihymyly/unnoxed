@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -16,5 +16,8 @@ public interface Nox$PouncingEntityInterface {
     default boolean nox$isAllowedToPounce() {
         return false;
     }
-
+    
+    default int nox$pounceCooldown() {
+        return 10;
+    }
 }

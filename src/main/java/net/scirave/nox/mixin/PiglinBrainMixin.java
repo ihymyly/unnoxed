@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -42,7 +42,7 @@ public abstract class PiglinBrainMixin {
                     ItemStack stack = iterator.next();
                     Item item = stack.getItem();
                     if (item instanceof ArmorItem armor) {
-                        if (armor.getMaterial() == ArmorMaterials.GOLD || item.getRegistryEntry().isIn(ItemTags.PIGLIN_LOVED)) {
+                        if (armor.getMaterial() == ArmorMaterials.GOLD || stack.isIn(ItemTags.PIGLIN_LOVED)) {
                             hasGoldenArmor = true;
                         } else {
                             cir.setReturnValue(false);
@@ -55,5 +55,4 @@ public abstract class PiglinBrainMixin {
             }
         }
     }
-
 }

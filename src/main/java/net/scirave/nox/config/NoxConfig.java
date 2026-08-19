@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -22,10 +22,6 @@ public class NoxConfig extends MidnightConfig {
     public static boolean noFriendlyFire = true;
     @Entry
     public static boolean mobXray = true;
-    /* TODO Not used
-    @Entry
-    public static double monsterBaseHealthMultiplier = 1.5;
-     */
     @Entry
     public static double monsterRangeMultiplier = 1.5;
     @Entry
@@ -99,6 +95,8 @@ public class NoxConfig extends MidnightConfig {
     public static Comment comment_creepers;
     @Entry
     public static boolean creepersPounceAtTarget = true;
+    @Entry
+    public static int creepersPounceCooldown = 10;
     @Entry
     public static boolean creepersExplodeOnDeath = true;
     @Entry
@@ -235,6 +233,8 @@ public class NoxConfig extends MidnightConfig {
     public static boolean guardiansPlaceWaterOnDeath = true;
     @Entry
     public static boolean guardianDeathLeavesWaterSource = true;
+    @Entry
+    public static boolean guardianConstantBeam = true;
 
     // Illagers
     @Comment(centered = true)
@@ -386,6 +386,8 @@ public class NoxConfig extends MidnightConfig {
     public static Comment comment_zombies;
     @Entry
     public static boolean zombiesPounceAtTarget = true;
+    @Entry
+    public static int zombiesPounceCooldown = 10;
     @Entry
     public static double zombieKnockbackResistanceBonus = 0.3;
     @Entry

@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -17,7 +17,6 @@ import net.minecraft.entity.boss.dragon.EnderDragonFight;
 import net.minecraft.entity.decoration.EndCrystalEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.entity.EntityLookup;
 import net.scirave.nox.util.Nox$EnderDragonFightInterface;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
@@ -25,8 +24,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 import java.util.UUID;
-
-import static net.minecraft.world.entity.EntityLookup.*;
 
 @Mixin(EnderDragonFight.class)
 public abstract class EnderDragonFightMixin implements Nox$EnderDragonFightInterface {
@@ -66,5 +63,4 @@ public abstract class EnderDragonFightMixin implements Nox$EnderDragonFightInter
         }
         return false;
     }
-
 }

@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -104,7 +104,7 @@ public class CrossbowAttackGoalMixin {
         }
     }
 
-    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/intprovider/UniformIntProvider;get(Lnet/minecraft/util/math/random/Random;)I"))
+    @Inject(method = "tick", at = @At(value = "HEAD"))
     public void nox$crossbowPrioritizeCharging(CallbackInfo ci) {
         if (this.stage == CrossbowAttackGoal.Stage.UNCHARGED) {
             this.actor.setCurrentHand(ProjectileUtil.getHandPossiblyHolding(this.actor, Items.CROSSBOW));
@@ -112,5 +112,4 @@ public class CrossbowAttackGoalMixin {
             ((CrossbowUser) this.actor).setCharging(true);
         }
     }
-
 }

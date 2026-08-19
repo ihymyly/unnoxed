@@ -1,7 +1,7 @@
 /*
  * -------------------------------------------------------------------
  * Nox
- * Copyright (c) 2023 SciRave
+ * Copyright (c) 2026 SciRave
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -38,7 +38,7 @@ public abstract class MeleeAttackGoalMixin {
         if (livingEntity == null) {
             cir.setReturnValue(false);
         } else if (!livingEntity.isAlive()) {
-            if (this.getSquaredMaxAttackDistance(livingEntity) >= this.mob.squaredDistanceTo(livingEntity.getX(), livingEntity.getY(), livingEntity.getZ())) {
+            if (this.mob.isInAttackRange(livingEntity)) {
                 cir.setReturnValue(true);
             }
         }
@@ -50,10 +50,9 @@ public abstract class MeleeAttackGoalMixin {
         if (livingEntity == null) {
             cir.setReturnValue(false);
         } else if (!livingEntity.isAlive()) {
-            if (this.getSquaredMaxAttackDistance(livingEntity) >= this.mob.squaredDistanceTo(livingEntity.getX(), livingEntity.getY(), livingEntity.getZ())) {
+            if (this.mob.isInAttackRange(livingEntity)) {
                 cir.setReturnValue(!(livingEntity instanceof PlayerEntity) || !livingEntity.isSpectator() && !((PlayerEntity) livingEntity).isCreative());
             }
         }
     }
-
 }
