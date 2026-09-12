@@ -39,7 +39,7 @@ public abstract class MagmaCubeEntityMixin extends SlimeEntityMixin {
 
     @Override
     public void nox$slimeOnAttack(LivingEntity victim, CallbackInfo ci) {
-        if (NoxConfig.magmaCubeAttacksIgniteTarget)
+        if (NoxConfig.magmaCubeContactFireDuration > 0)
             victim.setOnFireFor(NoxConfig.magmaCubeContactFireDuration);
     }
 

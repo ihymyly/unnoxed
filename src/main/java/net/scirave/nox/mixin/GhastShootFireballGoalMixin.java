@@ -25,7 +25,7 @@ public class GhastShootFireballGoalMixin {
     @Shadow
     public int cooldown;
 
-    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z", shift = At.Shift.BY, by = 1))
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z", shift = At.Shift.AFTER))
     public void nox$ghastLessCooldown(CallbackInfo ci) {
         if (NoxConfig.ghastReducedFireballCooldown)
             this.cooldown = 0;

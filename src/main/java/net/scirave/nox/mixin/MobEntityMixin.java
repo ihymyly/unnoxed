@@ -56,21 +56,21 @@ public abstract class MobEntityMixin extends LivingEntityMixin {
     public abstract void equipStack(EquipmentSlot slot, ItemStack stack);
 
     @Inject(method = "tryAttack", at = @At("RETURN"))
-    public void nox$onAttack(Entity target, CallbackInfoReturnable<Boolean> cir) {
-        if (cir.getReturnValue() && target instanceof LivingEntity living) {
+        public void nox$onAttack(Entity target, CallbackInfoReturnable<Boolean> cir) {
+            if (cir.getReturnValue() && target instanceof LivingEntity living) {
             nox$onSuccessfulAttack(living);
         }
     }
 
-    public void nox$onSuccessfulAttack(LivingEntity target) {
+        public void nox$onSuccessfulAttack(LivingEntity target) {
     }
 
     @Inject(method = "initGoals", at = @At("HEAD"))
-    public void nox$initGoals(CallbackInfo ci) {
+        public void nox$initGoals(CallbackInfo ci) {
     }
 
-    @Inject(method = "<init>", at = @At("TAIL"))
-    public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
+    @Inject(method = "<init>", at = @At("RETURN"))
+        public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
     }
 
 

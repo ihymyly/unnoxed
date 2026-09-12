@@ -20,6 +20,7 @@ import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.SlimeEntity;
+import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
@@ -92,25 +93,24 @@ public abstract class SlimeEntityMixin extends MobEntityMixin {
 
     @Inject(method = "damage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/SlimeEntity;applyDamageEffects(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/Entity;)V"))
     public void nox$slimeOnAttack(LivingEntity victim, CallbackInfo ci) {
-        //Overridden
     }
 
     @Override
     public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
         EntityAttributeInstance attr;
-        if (NoxConfig.slimeBaseHealthMultiplier > 1) {
+        if (NoxConfig.slimeBaseHealthMultiplier > 0) {
             attr = this.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
             if (attr != null) {
                 attr.addTemporaryModifier(new EntityAttributeModifier("Nox: Slime bonus", NoxConfig.slimeBaseHealthMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
                 this.setHealth(this.getMaxHealth());
             }
         }
-        if (NoxConfig.slimeFollowRangeMultiplier > 1) {
+        if (NoxConfig.slimeFollowRangeMultiplier > 0) {
             attr = this.getAttributeInstance(EntityAttributes.GENERIC_FOLLOW_RANGE);
             if (attr != null)
                 attr.addTemporaryModifier(new EntityAttributeModifier("Nox: Slime bonus", NoxConfig.slimeFollowRangeMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
         }
-        if (NoxConfig.slimeMoveSpeedMultiplier > 1) {
+        if (NoxConfig.slimeMoveSpeedMultiplier > 0) {
             attr = this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
             if (attr != null)
                 attr.addTemporaryModifier(new EntityAttributeModifier("Nox: Slime bonus", NoxConfig.slimeMoveSpeedMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
@@ -126,8 +126,11 @@ public abstract class SlimeEntityMixin extends MobEntityMixin {
         super.nox$shouldTakeDamage(source, amount, cir);
         if (source.isOf(DamageTypes.FALL) && NoxConfig.slimesImmuneToFallDamage)
             cir.setReturnValue(false);
-        if (source.isOf(DamageTypes.ARROW) && NoxConfig.slimesResistProjectiles)
+        if (source.isOf(DamageTypes.ARROW) && NoxConfig.slimesResistProjectiles) {
+            if (!(source.getSource() instanceof ArrowEntity arrow && arrow.getPierceLevel() > 0)) {
             cir.setReturnValue(false);
+            }
+        }   
     }
 
     @Override

@@ -43,9 +43,15 @@ public abstract class EndermanEntityMixin extends HostileEntityMixin {
 
     @Inject(method = "setTarget", at = @At("HEAD"))
     public void nox$endermanBlindOnProvoked(LivingEntity target, CallbackInfo ci) {
-        if (NoxConfig.endermanAppliesBlindnessOnAggro && this.getTarget() != target && target != null) {
-            target.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, NoxConfig.endermanBlindnessStareDuration), (EndermanEntity) (Object) this);
+        if (NoxConfig.endermanBlindnessStareDuration > 0 && this.getTarget() != target && target != null) {
+            target.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, NoxConfig.endermanBlindnessStareDuration), (EndermanEntity) (Object) this);
         }
+    }
+
+    @Override
+    public void nox$onSuccessfulAttack(LivingEntity target) {
+        if (NoxConfig.endermanBlindnessHitDuration > 0) 
+            target.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, NoxConfig.endermanBlindnessHitDuration), (EndermanEntity) (Object) this);
     }
 
     @Inject(method = "damage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/EndermanEntity;teleportRandomly()Z", ordinal = 1), locals = LocalCapture.CAPTURE_FAILSOFT, cancellable = true)
@@ -75,12 +81,6 @@ public abstract class EndermanEntityMixin extends HostileEntityMixin {
     public void nox$maybeAngerOnShove(PlayerEntity player) {
         super.nox$maybeAngerOnShove(player);
         this.setProvoked();
-    }
-
-    @Override
-    public void nox$onSuccessfulAttack(LivingEntity target) {
-        if (NoxConfig.endermanAppliesBlindnessOnHit)
-            target.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, NoxConfig.endermanBlindnessHitDuration), (EndermanEntity) (Object) this);
     }
 
     @Override

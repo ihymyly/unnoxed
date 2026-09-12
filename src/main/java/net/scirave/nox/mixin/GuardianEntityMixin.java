@@ -28,7 +28,7 @@ public abstract class GuardianEntityMixin extends HostileEntityMixin {
     private static final BlockState nox$SMALL_WATER = nox$WATER.with(Properties.LEVEL_15, 7);
 
     @Override
-    public void nox$onDamaged(DamageSource source, float amount, CallbackInfo ci) {
+    public void nox$onDeath(DamageSource source, CallbackInfo ci) {
     if (NoxConfig.guardiansPlaceWaterOnDeath && !this.getWorld().isClient) {
             BlockPos pos = this.getBlockPos();
             BlockState state = this.getWorld().getBlockState(pos);
@@ -36,7 +36,6 @@ public abstract class GuardianEntityMixin extends HostileEntityMixin {
                 if (NoxConfig.guardianDeathLeavesWaterSource)
                     this.getWorld().setBlockState(pos, nox$WATER);
                 else {
-                    // order matters
                     state = this.getWorld().getBlockState(pos.up());
                     this.getWorld().setBlockState(pos, nox$FLOWING_WATER);
                     if (state != nox$WATER && state.isReplaceable())

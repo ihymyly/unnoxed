@@ -18,6 +18,7 @@ import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.mob.EvokerEntity;
+import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.world.World;
 import net.scirave.nox.config.NoxConfig;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,7 +30,7 @@ public abstract class EvokerEntityMixin extends HostileEntityMixin {
 
     @Override
     public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
-        if (NoxConfig.evokerBaseHealthMultiplier > 1) {
+        if (NoxConfig.evokerBaseHealthMultiplier > 0) {
             EntityAttributeInstance attr = this.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
             if (attr != null) {
                 this.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH).addTemporaryModifier(new EntityAttributeModifier("Nox: Evoker bonus", NoxConfig.evokerBaseHealthMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
@@ -45,7 +46,10 @@ public abstract class EvokerEntityMixin extends HostileEntityMixin {
             cir.setReturnValue(false);
         if (source.isOf(DamageTypes.INDIRECT_MAGIC) && NoxConfig.evokersImmuneToMagic)
             cir.setReturnValue(false);
-        if (source.isOf(DamageTypes.ARROW) && NoxConfig.evokersResistProjectiles)
+        if (source.isOf(DamageTypes.ARROW) && NoxConfig.evokersResistProjectiles) {
+            if (!(source.getSource() instanceof ArrowEntity arrow && arrow.getPierceLevel() > 0)) {
             cir.setReturnValue(false);
+            }
+        }
     }
 }

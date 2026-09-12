@@ -43,7 +43,7 @@ public abstract class CreeperEntityMixin extends HostileEntityMixin implements N
     public void nox$creeperInitGoals(CallbackInfo ci) {
         this.goalSelector.add(2, new PounceAtTargetGoal((CreeperEntity) (Object) this, 0.3F));
         this.goalSelector.add(2, new FleeEntityGoal<LivingEntity>((CreeperEntity) (Object) this, LivingEntity.class,
-                4.0F, 1.5D, 1.7D, (living) -> {
+                4.0F, 1.2D, 1.5D, (living) -> {
             if (!NoxConfig.creepersRunFromShields) return false;
             if (living instanceof LivingEntity) {
                 LivingEntity livingEntity = (LivingEntity) living;
@@ -58,7 +58,7 @@ public abstract class CreeperEntityMixin extends HostileEntityMixin implements N
 
     @Override
     public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
-        if (NoxConfig.creeperSpeedMultiplier > 1) {
+        if (NoxConfig.creeperSpeedMultiplier > 0) {
             this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).addTemporaryModifier(new EntityAttributeModifier("Nox: Creeper speed bonus", NoxConfig.creeperSpeedMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
         }
     }

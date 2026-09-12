@@ -36,15 +36,21 @@ public abstract class ZombieEntityMixin extends HostileEntityMixin implements No
 
     @Override
     public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
-        if(((ZombieEntity) (Object) this).isBaby() && NoxConfig.babyZombiesGetKnockbackResistance || !((ZombieEntity) (Object) this).isBaby())
         if (NoxConfig.zombieKnockbackResistanceBonus > 0) {
-            this.getAttributeInstance(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE).addTemporaryModifier(new EntityAttributeModifier("Nox: Zombie bonus", NoxConfig.zombieKnockbackResistanceBonus, EntityAttributeModifier.Operation.MULTIPLY_BASE));
+            if (!((ZombieEntity) (Object) this).isBaby() || NoxConfig.babyZombiesGetKnockbackResistance) {
+                this.getAttributeInstance(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE).addTemporaryModifier(new EntityAttributeModifier( "Nox: Zombie resistance bonus", NoxConfig.zombieKnockbackResistanceBonus, EntityAttributeModifier.Operation.ADDITION));
+            }
         }
-        if (NoxConfig.zombieSpeedMultiplier > 1) {
-            this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).addTemporaryModifier(new EntityAttributeModifier("Nox: Zombie bonus", NoxConfig.zombieSpeedMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
+        if (((ZombieEntity) (Object) this).isBaby()) {
+            if (NoxConfig.babyZombieSpeedMultiplier > 0) {
+                this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).addTemporaryModifier(new EntityAttributeModifier( "Nox: Baby Zombie bonus", NoxConfig.babyZombieSpeedMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
+            }
+        } 
+        else if (NoxConfig.zombieSpeedMultiplier > 0) {
+            this.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED).addTemporaryModifier(new EntityAttributeModifier( "Nox: Zombie bonus", NoxConfig.zombieSpeedMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));
         }
     }
-
+    
     @Inject(method = "initGoals", at = @At("HEAD"))
     public void nox$zombieInitGoals(CallbackInfo ci) {
         if (this.burnsInDaylight()) {

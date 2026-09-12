@@ -71,12 +71,13 @@ public abstract class WitherSkeletonEntityMixin extends AbstractSkeletonEntityMi
         }
     }
 
-    @Override
+    @Inject(method = "<init>", at = @At("RETURN"))
     public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
         if (NoxConfig.witherSkeletonKnockbackResistanceBonus > 0) {
             EntityAttributeInstance attr = this.getAttributeInstance(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE);
-            if (attr != null)
-                attr.addPersistentModifier(new EntityAttributeModifier("Nox: Wither Skeleton bonus", NoxConfig.witherSkeletonKnockbackResistanceBonus, EntityAttributeModifier.Operation.ADDITION));
+        if (attr != null) {
+            attr.addTemporaryModifier(new EntityAttributeModifier("Nox: Wither Skeleton bonus", NoxConfig.witherSkeletonKnockbackResistanceBonus, EntityAttributeModifier.Operation.ADDITION));
+            }
         }
     }
 

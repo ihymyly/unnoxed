@@ -50,7 +50,7 @@ public abstract class SilverfishEntityMixin extends HostileEntityMixin implement
 
     @Override
     public void nox$onSuccessfulAttack(LivingEntity target) {
-        if (NoxConfig.silverfishAttacksGiveMiningFatigue) {
+        if (NoxConfig.silverfishMiningFatigueBiteDuration > 0) {
             target.addStatusEffect(new StatusEffectInstance(StatusEffects.MINING_FATIGUE, NoxConfig.silverfishMiningFatigueBiteDuration, 2), (SilverfishEntity) (Object) this);
         }
     }

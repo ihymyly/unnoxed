@@ -46,7 +46,7 @@ public abstract class GhastEntityMixin extends MobEntityMixin {
 
     @Override
     public void nox$modifyAttributes(EntityType<?> entityType, World world, CallbackInfo ci) {
-        if (NoxConfig.ghastBaseHealthMultiplier > 1) {
+        if (NoxConfig.ghastBaseHealthMultiplier > 0) {
             EntityAttributeInstance attr = this.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH);
             if (attr != null) {
                 attr.addTemporaryModifier(new EntityAttributeModifier("Nox: Ghast bonus", NoxConfig.ghastBaseHealthMultiplier - 1, EntityAttributeModifier.Operation.MULTIPLY_BASE));

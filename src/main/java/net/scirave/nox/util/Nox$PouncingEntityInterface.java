@@ -18,6 +18,6 @@ public interface Nox$PouncingEntityInterface {
     }
     
     default int nox$pounceCooldown() {
-        return 10;
+        return 60;
     }
 }

@@ -20,6 +20,7 @@ import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.WitchEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.potion.Potion;
@@ -103,8 +104,11 @@ public abstract class WitchEntityMixin extends HostileEntityMixin {
             cir.setReturnValue(true);
         if (source.isOf(DamageTypes.INDIRECT_MAGIC) && !NoxConfig.witchesTakeMagicDamage)
             cir.setReturnValue(true);
-        if (source.isOf(DamageTypes.ARROW) && NoxConfig.witchesResistProjectiles)
-            cir.setReturnValue(false);
+        if (source.isOf(DamageTypes.ARROW) && NoxConfig.witchesResistProjectiles) {
+            if (!(source.getSource() instanceof ArrowEntity arrow && arrow.getPierceLevel() > 0)) {
+                cir.setReturnValue(false);
+            }
+        }
     }
 
     @Redirect(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/WitchEntity;isDrinking()Z"))

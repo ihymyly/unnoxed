@@ -55,7 +55,9 @@ public abstract class ProjectileAttackGoalMixin {
                 this.movingLeft = !this.movingLeft;
             }
 
-            this.mob.getMoveControl().strafeTo(backward ? -0.5F : 0.5F, this.movingLeft ? 0.5F : -0.5F);
+            this.mob.getMoveControl().strafeTo(
+                backward ? -0.5F : 0.5F, 
+                this.movingLeft ? 0.5F : -0.5F);
         }
     }
 

@@ -30,7 +30,7 @@ public abstract class PhantomEntityMixin extends MobEntityMixin {
 
     @Override
     public void nox$onSuccessfulAttack(LivingEntity target) {
-        if (NoxConfig.phantomAttacksApplyWeakness)
+        if (NoxConfig.phantomWeaknessBiteDuration > 0)
             target.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, NoxConfig.phantomWeaknessBiteDuration), (PhantomEntity) (Object) this);
     }
 }
