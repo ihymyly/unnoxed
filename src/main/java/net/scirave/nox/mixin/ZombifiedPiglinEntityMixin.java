@@ -27,12 +27,12 @@ public abstract class ZombifiedPiglinEntityMixin extends HostileEntityMixin {
     public abstract void setTarget(@Nullable LivingEntity target);
 
     @Invoker("angerNearbyZombifiedPiglins")
-    public abstract void angerNearbyZombifiedPiglins();
+    protected abstract void nox$angerNearbyZombifiedPiglins();
 
     @Override
     public void nox$maybeAngerOnShove(PlayerEntity player) {
         super.nox$maybeAngerOnShove(player);
-        this.angerNearbyZombifiedPiglins();
+        this.nox$angerNearbyZombifiedPiglins();
     }
 
     @Override

@@ -42,7 +42,6 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.LocalDifficulty;
-import net.scirave.nox.Nox;
 import net.scirave.nox.config.NoxConfig;
 import org.jetbrains.annotations.Nullable;
 
